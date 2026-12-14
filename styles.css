@@ -98,26 +98,25 @@ select {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
 }
 
-.brand-mark {
-  width: 74px;
-  height: 42px;
-  border-radius: 10px;
-  background: #1a1a1a;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid rgba(0, 0, 0, 0.14);
+.brand-logo-svg {
+  display: block;
+  width: 112px;
+  height: 44px;
 }
 
-.brand-mark img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.about-inline-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.18s ease;
+}
+
+.about-inline-link:hover {
+  color: var(--accent);
 }
 
 .about-seai-logo {
@@ -127,19 +126,6 @@ select {
   border-radius: 14px;
   margin-bottom: 18px;
   border: 1px solid var(--border);
-}
-
-.brand-text strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  line-height: 1.2;
-}
-
-.brand-text span {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--ink-muted);
 }
 
 .main-nav {
@@ -1645,13 +1631,9 @@ h1, h2, h3, h4 {
     display: inline-flex;
   }
 
-  .brand-mark {
-    width: 62px;
-    height: 36px;
-  }
-
-  .brand-text span {
-    display: none;
+  .brand-logo-svg {
+    width: 96px;
+    height: 38px;
   }
 
   .pain-grid,
