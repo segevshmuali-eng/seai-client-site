@@ -225,19 +225,26 @@ select {
 /* Fullscreen Mobile Drawer (from right side in RTL) */
 .mobile-drawer {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: 100%;
   z-index: 80;
   background: #ffffff;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  transform: translateX(100%);
-  transition: transform 0.35s var(--ease-out);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: transform 0.25s var(--ease-out), opacity 0.22s ease;
 }
 
 .mobile-drawer.is-open {
-  transform: translateX(0);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .mobile-drawer[hidden] {
