@@ -14,23 +14,90 @@
     }
   };
 
-  // Mobile menu
+  // Smart Sticky Header Collapse on Scroll Down / Reveal on Scroll Up
+  const header = document.querySelector('.site-header');
+  let lastScrollY = window.scrollY;
+  if (header) {
+    window.addEventListener('scroll', () => {
+      const currentY = window.scrollY;
+      if (currentY > 120 && currentY > lastScrollY) {
+        header.classList.add('is-collapsed');
+      } else {
+        header.classList.remove('is-collapsed');
+      }
+      lastScrollY = currentY;
+    }, { passive: true });
+  }
+
+  // Mobile Drawer (3-bar menu on right side)
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-  const mainNav = document.getElementById('mainNav');
-  if (mobileMenuBtn && mainNav) {
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+  function setDrawerOpen(open) {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      mobileDrawer.hidden = false;
+      requestAnimationFrame(() => mobileDrawer.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+    } else {
+      mobileDrawer.classList.remove('is-open');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        if (!mobileDrawer.classList.contains('is-open')) {
+          mobileDrawer.hidden = true;
+        }
+      }, 340);
+    }
+  }
+
+  if (mobileMenuBtn && mobileDrawer) {
     mobileMenuBtn.addEventListener('click', () => {
-      const isOpen = mainNav.classList.toggle('is-open');
-      mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!isOpen);
     });
-    mainNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        mainNav.classList.remove('is-open');
-        mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      });
+    if (mobileDrawerClose) {
+      mobileDrawerClose.addEventListener('click', () => setDrawerOpen(false));
+    }
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setDrawerOpen(false));
     });
   }
 
-  // Cookie consent banner
+  // Scroll Reveal Animations (.js-animate -> .animated)
+  const animateEls = document.querySelectorAll('.js-animate');
+  if (animateEls.length) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animated');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+      animateEls.forEach((el) => io.observe(el));
+    } else {
+      animateEls.forEach((el) => el.classList.add('animated'));
+    }
+  }
+
+  // Studio Chut Signature FAQ Accordion
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    const panel = item.querySelector('.faq-panel');
+    if (!trigger || !panel) return;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', String(isOpen));
+      panel.style.maxHeight = isOpen ? `${panel.scrollHeight}px` : '0px';
+    });
+  });
+
+  // Cookie Consent Banner
   const cookieBanner = document.getElementById('cookieBanner');
   if (cookieBanner) {
     const saveChoice = (choice) => {

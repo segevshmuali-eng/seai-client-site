@@ -13,6 +13,14 @@
 <body data-demo="clinic">
   <header class="site-header">
     <div class="container header-inner">
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="פתיחת תפריט ניווט">
+        <svg class="hamburger-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <line class="hb-top" x1="3" y1="6" x2="21" y2="6"></line>
+          <line class="hb-mid" x1="3" y1="12" x2="21" y2="12"></line>
+          <line class="hb-bot" x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
       <a href="index.html" class="brand" aria-label="SEAI — דף הבית">
         <svg class="brand-logo-svg" viewBox="0 0 400 200" fill="none" aria-hidden="true">
           <defs><clipPath id="headerLogoBounds"><rect x="0" y="35" width="400" height="130"/></clipPath></defs>
@@ -25,19 +33,32 @@
           </g>
         </svg>
       </a>
-      <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+      <nav class="main-nav" aria-label="ניווט ראשי">
         <a href="index.html">דף הבית</a>
         <a href="catalog.html" class="is-current">קטלוג הפתרונות</a>
         <a href="index.html#about">מי אני ו-SEAI</a>
+        <a href="index.html#faq">שאלות נפוצות</a>
       </nav>
       <div class="header-actions">
         <a class="wa-icon-btn wa-icon-btn--sm demo-wa-order-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="דברו איתי בוואטסאפ על אתר לקליניקה" title="הזמינו את הדוגמה הזו בוואטסאפ">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.12c-.24.68-1.42 1.3-1.97 1.38-.52.08-1.18.11-1.91-.12-.45-.14-1.02-.34-1.75-.66-3.07-1.33-5.07-4.43-5.22-4.63-.15-.2-1.25-1.66-1.25-3.17s.79-2.25 1.07-2.56c.28-.31.61-.39.81-.39h.59c.19 0 .44-.07.69.53.26.62.88 2.14.96 2.3.08.16.13.34.03.54-.1.2-.15.33-.3.51-.15.18-.32.4-.46.54-.15.15-.31.32-.13.62.18.31.79 1.31 1.7 2.12 1.17 1.04 2.16 1.36 2.47 1.51.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.21-.31.41-.26.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.35.08.13.08.73-.16 1.41z"/></svg>
         </a>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mainNav">תפריט</button>
       </div>
     </div>
   </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <div class="mobile-drawer-head">
+      <strong>תפריט האתר</strong>
+      <button type="button" class="mobile-drawer-close" id="mobileDrawerClose" aria-label="סגירת תפריט">✕</button>
+    </div>
+    <nav class="mobile-drawer-links" aria-label="ניווט נייד">
+      <a href="index.html">דף הבית</a>
+      <a href="catalog.html">קטלוג הפתרונות</a>
+      <a href="index.html#about">מי אני ו-SEAI</a>
+      <a href="index.html#faq">שאלות נפוצות</a>
+    </nav>
+  </div>
 
   <main>
     <section class="subpage-bar">
